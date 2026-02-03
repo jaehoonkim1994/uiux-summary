@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UI/UX 정리 - 김재훈</title>
+  <style>
+    :root{
+      --bg:#0b1020;
+      --card:#111a33;
+      --text:#eaf0ff;
+      --muted:#b8c2e0;
+      --line:rgba(255,255,255,.12);
+      --accent:#7c5cff;
+      --accent2:#00d4ff;
+      --good:#19c37d;
+      --bad:#ff4d4d;
+      --shadow:0 10px 30px rgba(0,0,0,.25);
+      --radius:16px;
+      --max:980px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, "Noto Sans KR", sans-serif;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(124,92,255,.35), transparent 60%),
+                  radial-gradient(900px 500px at 90% 15%, rgba(0,212,255,.20), transparent 55%),
+                  linear-gradient(180deg, var(--bg), #070a14);
+      color: var(--text);
+      line-height:1.6;
+    }
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:var(--max);margin:0 auto;padding:24px}
+    /* Header */
+    .topbar{
+      position: sticky; top: 0; z-index: 10;
+      backdrop-filter: blur(10px);
+      background: rgba(11,16,32,.65);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner{
+      max-width:var(--max); margin:0 auto; padding:14px 24px;
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px; font-weight:800;
+      letter-spacing:.2px;
+    }
+    .logo{
+      width:34px;height:34px;border-radius:12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: var(--shadow);
+    }
+    nav ul{display:flex; gap:14px; list-style:none; flex-wrap:wrap; align-items:center}
+    nav a{
+      display:inline-block; padding:8px 10px; border-radius:12px;
+      color:var(--muted);
+    }
+    nav a:hover{background:rgba(255,255,255,.06); color:var(--text)}
+    .cta{
+      padding:8px 12px; border-radius:12px;
+      background: linear-gradient(135deg, rgba(124,92,255,.25), rgba(0,212,255,.15));
+      border:1px solid var(--line);
+      color:var(--text);
+    }
+    /* Hero */
+    .hero{padding:28px 0 18px}
+    .hero-card{
+      border:1px solid var(--line);
+      background: rgba(17,26,51,.75);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:22px;
+      display:grid;
+      grid-template-columns: 1.3fr .7fr;
+      gap:16px;
+    }
+    .hero h1{font-size:28px; line-height:1.25; margin-bottom:10px}
+    .hero p{color:var(--muted)}
+    .pill-row{display:flex; gap:8px; flex-wrap:wrap; margin-top:14px}
+    .pill{
+      font-size:12px; color:var(--muted);
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      padding:6px 10px; border-radius:999px;
+    }
+    .mini{
+      border:1px dashed rgba(255,255,255,.18);
+      border-radius: var(--radius);
+      padding:14px;
+      color:var(--muted);
+      background: rgba(255,255,255,.03);
+    }
+    .mini strong{color:var(--text)}
+    /* Sections */
+    section{margin:18px 0}
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap:12px;
+    }
+    .card{
+      border:1px solid var(--line);
+      background: rgba(17,26,51,.65);
+      border-radius: var(--radius);
+      padding:18px;
+      box-shadow: var(--shadow);
+    }
+    .card h2{font-size:18px; margin-bottom:10px}
+    .card h3{font-size:15px; margin:10px 0 6px}
+    .muted{color:var(--muted)}
+    .kpi{
+      display:flex; gap:10px; flex-wrap:wrap; margin-top:10px
+    }
+    .kpi .box{
+      flex:1; min-width:170px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      border-radius:14px;
+      padding:12px;
+    }
+    .box .label{font-size:12px; color:var(--muted)}
+    .box .value{font-size:16px; font-weight:700}
+    /* Layout helpers */
+    .col-12{grid-column: span 12}
+    .col-8{grid-column: span 8}
+    .col-6{grid-column: span 6}
+    .col-4{grid-column: span 4}
+    .col-3{grid-column: span 3}
+    /* Lists */
+    ul.clean{margin-left:18px; color:var(--muted)}
+    ul.clean li{margin:6px 0}
+    /* Comparison */
+    .compare{
+      display:grid; grid-template-columns: 1fr 1fr; gap:12px;
+      margin-top:10px;
+    }
+    .badge{
+      display:inline-block;
+      font-size:12px; padding:4px 8px; border-radius:999px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      margin-left:6px;
+    }
+    .good{border-color: rgba(25,195,125,.35)}
+    .bad{border-color: rgba(255,77,77,.35)}
+    .good .title{color: var(--good)}
+    .bad .title{color: var(--bad)}
+    .hint{
+      margin-top:10px;
+      padding:12px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      color: var(--muted);
+    }
+    /* Footer */
+    footer{
+      margin:28px 0 8px;
+      color:var(--muted);
+      text-align:center;
+      font-size:12px;
+    }
+
+    /* Responsive */
+    @media (max-width: 820px){
+      .hero-card{grid-template-columns: 1fr}
+      .col-8,.col-6,.col-4,.col-3{grid-column: span 12}
+      nav ul{gap:8px}
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Sticky Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <div>UI/UX 정리</div>
+          <div class="muted" style="font-size:12px;">김재훈 · 컴퓨터소프트웨어</div>
+        </div>
+      </div>
+
+      <nav aria-label="페이지 내 이동">
+        <ul>
+          <li><a href="#uiux">UI/UX</a></li>
+          <li><a href="#ui">UI 구성</a></li>
+          <li><a href="#ux">UX 원칙</a></li>
+          <li><a href="#nav">네비 UX</a></li>
+          <li><a href="#ai">GPT/Claude</a></li>
+          <li><a class="cta" href="#summary">요약</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- HERO -->
+    <div class="hero">
+      <div class="hero-card">
+        <div>
+          <h1>내가 아는 UI/UX를 “개발자 관점”으로 정리하고,<br/>직접 만든 화면(네비게이션 바)을 기준으로 분석하기</h1>
+          <p class="muted">
+            목표: 디자이너급 결과물이 아니라, <strong>사용 흐름(UX)을 의식하는 개발자</strong>라는 것을 보여주는 정리 페이지.
+          </p>
+
+          <div class="pill-row">
+            <span class="pill">일관성</span>
+            <span class="pill">가시성</span>
+            <span class="pill">단순성</span>
+            <span class="pill">피드백</span>
+            <span class="pill">접근성</span>
+          </div>
+
+          <div class="kpi">
+            <div class="box">
+              <div class="label">핵심 한 줄</div>
+              <div class="value">UI는 화면, UX는 경험</div>
+            </div>
+            <div class="box">
+              <div class="label">내가 보여줄 것</div>
+              <div class="value">네비게이션 UX 분석</div>
+            </div>
+            <div class="box">
+              <div class="label">도구 활용</div>
+              <div class="value">GPT · Claude</div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="mini">
+          <strong>작성 팁</strong><br/>
+          - 이 페이지를 “제출물”로 캡쳐/PDF로 뽑아도 OK<br/>
+          - 아래 내용은 직접 경험/예시를 1~2줄씩만 추가하면 완성도 확 올라감<br/>
+          <br/>
+          <span class="muted">예: “메뉴 개수를 줄여 선택 피로를 낮췄다”</span>
+        </aside>
+      </div>
+    </div>
+
+    <!-- UI/UX -->
+    <section id="uiux">
+      <div class="grid">
+        <article class="card col-6">
+          <h2>1) UI란?</h2>
+          <p class="muted">
+            UI(User Interface)는 사용자가 실제로 보는 “화면 요소”들이다.<br/>
+            예: 버튼, 네비게이션 바, 카드, 폰트, 색상, 여백 등
+          </p>
+          <h3>내가 이해한 핵심</h3>
+          <ul class="clean">
+            <li>UI는 <strong>보이는 코드</strong>(HTML/CSS/컴포넌트)로 구현된다.</li>
+            <li>좋은 UI는 <strong>시각적으로 명확</strong>하고 <strong>일관</strong>되어야 한다.</li>
+          </ul>
+        </article>
+
+        <article class="card col-6">
+          <h2>2) UX란?</h2>
+          <p class="muted">
+            UX(User Experience)는 사용자가 서비스를 쓰면서 느끼는 “전체 경험”이다.<br/>
+            예: 찾기 쉬움, 실수 줄어듦, 스트레스 감소, 목표 달성 속도
+          </p>
+          <h3>내가 이해한 핵심</h3>
+          <ul class="clean">
+            <li>UX는 <strong>사용 흐름(Flow)</strong>과 <strong>의사결정 부담</strong>을 줄이는 것.</li>
+            <li>UI가 좋아도, 흐름이 꼬이면 UX는 나빠진다.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- UI components -->
+    <section id="ui">
+      <div class="grid">
+        <article class="card col-8">
+          <h2>3) UI 구성 요소 (내가 구현/이해한 것)</h2>
+          <p class="muted">아래 요소들을 조합해서 화면을 만든다. 이미 네비게이션 바를 만들었으니 “경험 기반”으로 설명 가능.</p>
+
+          <div class="grid" style="margin-top:10px;">
+            <div class="card col-4" style="background:rgba(255,255,255,.03); box-shadow:none">
+              <h3>Navigation</h3>
+              <p class="muted">사용자가 길을 잃지 않게 함</p>
+            </div>
+            <div class="card col-4" style="background:rgba(255,255,255,.03); box-shadow:none">
+              <h3>Button</h3>
+              <p class="muted">행동 유도(CTA), 상태 변화</p>
+            </div>
+            <div class="card col-4" style="background:rgba(255,255,255,.03); box-shadow:none">
+              <h3>Card / List</h3>
+              <p class="muted">정보 묶기(스캔하기 쉬움)</p>
+            </div>
+
+            <div class="card col-4" style="background:rgba(255,255,255,.03); box-shadow:none">
+              <h3>Typography</h3>
+              <p class="muted">가독성(크기/굵기/줄간격)</p>
+            </div>
+            <div class="card col-4" style="background:rgba(255,255,255,.03); box-shadow:none">
+              <h3>Color</h3>
+              <p class="muted">강조/구분/일관성(브랜드)</p>
+            </div>
+            <div class="card col-4" style="background:rgba(255,255,255,.03); box-shadow:none">
+              <h3>Spacing</h3>
+              <p class="muted">여백으로 “정보의 구조”를 만들기</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="card col-4">
+          <h2>체크리스트</h2>
+          <ul class="clean">
+            <li>폰트 크기/굵기 일관?</li>
+            <li>버튼이 버튼처럼 보이나?</li>
+            <li>여백이 충분한가?</li>
+            <li>색상은 2~3개 톤으로 제한?</li>
+            <li>모바일에서도 깨지지 않나?</li>
+          </ul>
+          <div class="hint">
+            이 체크리스트는 “내가 UI를 감으로 만든 게 아니라 기준을 갖고 만든다”는 증거가 됨.
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- UX principles -->
+    <section id="ux">
+      <div class="grid">
+        <article class="card col-12">
+          <h2>4) UX 기본 원칙 (4개만 확실히)</h2>
+          <div class="grid" style="margin-top:10px;">
+            <div class="card col-3" style="background:rgba(255,255,255,.03); box-shadow:none">
+              <h3>일관성</h3>
+              <p class="muted">버튼/메뉴 위치가 같으면 학습 비용 ↓</p>
+            </div>
+            <div class="card col-3" style="background:rgba(255,255,255,.03); box-shadow:none">
+              <h3>가시성</h3>
+              <p class="muted">중요한 기능은 눈에 보여야 사용됨</p>
+            </div>
+            <div class="card col-3" style="background:rgba(255,255,255,.03); box-shadow:none">
+              <h3>단순성</h3>
+              <p class="muted">선택지 줄이면 결정 피로 ↓</p>
+            </div>
+            <div class="card col-3" style="background:rgba(255,255,255,.03); box-shadow:none">
+              <h3>피드백</h3>
+              <p class="muted">클릭/로딩/완료 상태를 알려줌</p>
+            </div>
+          </div>
+          <div class="hint">
+            개발자 관점: UX는 “기능 추가”보다 “불편 제거”에서 크게 좋아진다.
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Navigation UX -->
+    <section id="nav">
+      <div class="grid">
+        <article class="card col-6 good">
+          <h2 class="title">5) 네비게이션 바 UX - 좋은 방향 <span class="badge">Good</span></h2>
+          <ul class="clean">
+            <li>상단 고정(Sticky) → 현재 위치 감 유지</li>
+            <li>메뉴 수 제한 → 선택 피로 감소</li>
+            <li>활성 메뉴 표시(예: 밑줄/색) → 가시성 증가</li>
+            <li>모바일에서도 줄바꿈/햄버거 고려</li>
+          </ul>
+        </article>
+
+        <article class="card col-6 bad">
+          <h2 class="title">네비게이션 바 UX - 나쁜 방향 <span class="badge">Bad</span></h2>
+          <ul class="clean">
+            <li>메뉴가 너무 많음 → 어디 눌러야 할지 모름</li>
+            <li>텍스트 대비 낮음 → 안 보임</li>
+            <li>클릭 영역이 좁음 → 모바일에서 오클릭</li>
+            <li>섹션명이 애매함 → 사용자가 의미를 추측해야 함</li>
+          </ul>
+        </article>
+
+        <article class="card col-12">
+          <h3>내가 여기서 개선해볼 수 있는 것 (실행 가능한 것만)</h3>
+          <ul class="clean">
+            <li>메뉴명을 더 직관적으로 변경하기 (예: “소개/기능/문의”)</li>
+            <li>현재 섹션에 맞춰 메뉴에 표시(하이라이트) 추가하기</li>
+            <li>모바일에서 메뉴가 많아지면 줄바꿈 또는 버튼화</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- AI tools -->
+    <section id="ai">
+      <div class="grid">
+        <article class="card col-6">
+          <h2>6) GPT를 어떻게 썼나</h2>
+          <ul class="clean">
+            <li>UI/UX 개념을 표로 정리</li>
+            <li>문장 표현을 더 간결하게 다듬기</li>
+            <li>체크리스트/평가 기준 생성</li>
+          </ul>
+          <div class="hint">
+            예시 프롬프트: “내 페이지에서 UX 관점으로 개선점 5개만 뽑아줘”
+          </div>
+        </article>
+
+        <article class="card col-6">
+          <h2>7) Claude를 어떻게 썼나</h2>
+          <ul class="clean">
+            <li>내 UI 화면을 보고 사용자 입장에서 피드백 받기</li>
+            <li>초보자가 헷갈릴 지점 찾기</li>
+            <li>정보 구조(IA) 재배치 제안 받기</li>
+          </ul>
+          <div class="hint">
+            예시 프롬프트: “이 네비 구조가 처음 온 사람에게 직관적인지 평가해줘”
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Summary -->
+    <section id="summary">
+      <div class="grid">
+        <article class="card col-12">
+          <h2>요약</h2>
+          <p class="muted">
+            UI는 화면 요소(구성), UX는 사용자가 느끼는 전체 경험(흐름)이다.
+            나는 네비게이션 바를 직접 구현했고, UX 원칙(일관성/가시성/단순성/피드백) 기준으로 개선점을 생각할 수 있다.
+            또한 GPT와 Claude를 활용해 내 화면을 점검하고 더 사용자 친화적으로 다듬는 방향으로 작업할 수 있다.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      © 2026 김재훈 · UI/UX 정리 템플릿 (HTML 1장 제출용)
+    </footer>
+  </main>
+</body>
+</html>
